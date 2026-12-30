@@ -122,8 +122,7 @@ function render() {
   $('calendar').replaceChildren(...cells);
   $('book').hidden = !canBook() || !selected.size;
   $('book').textContent = `Book ${selected.size} day${selected.size === 1 ? '' : 's'}`;
-  $('notes').replaceChildren(...(mine ? mine.items : []).filter((i) => i.status === 'rejected' && i.date > cal.today)
-    .map((i) => el('p', {}, `${pretty(i.date)} is unavailable${i.reason ? ': ' + i.reason : ''}`)));
+  
 }
 
 function show(title, body, buttons) {
